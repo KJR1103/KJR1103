@@ -2,7 +2,7 @@
 
 # KJR1103
 ### DIGITAL INNOVATION LAB
-
+ 
 **Engineering ideas into digital experiences.**
 
 Full-Stack Development · AI Automation · Digital Products · Open Source

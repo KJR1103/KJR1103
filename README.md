@@ -108,4 +108,4 @@ Open to thoughtful collaborations, product ideas, learning opportunities and ope
 
 *Think clearly. Build boldly. Share generously.*
 
-</div>
+</div> 

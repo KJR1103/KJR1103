@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="KJR1103 Digital Innovation Lab — interactive developer playground.">
+  <title>KJR1103 — Digital Innovation Lab</title>
+  <link rel="preconnect" href="https://api.github.com">
+  <style>
+    :root{color-scheme:dark;--bg:#080e19;--panel:#101a2a;--panel2:#142238;--text:#e8eef8;--muted:#9aabc2;--line:#26364d;--accent:#42e3a4;--accent2:#7dd3fc;--danger:#fb7185;--shadow:0 20px 60px #0005}
+    [data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#edf3fa;--text:#142033;--muted:#5c6b80;--line:#d9e2ee;--accent:#087f5b;--accent2:#0369a1;--danger:#be123c;--shadow:0 16px 45px #26364d18}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#164e6333,transparent 40%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+    a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:54px}.brand{font-weight:850;letter-spacing:.12em}.brand span{color:var(--accent)}button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font:inherit}button:hover,.btn:hover{border-color:var(--accent);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center;margin-bottom:42px}.eyebrow{color:var(--accent);font:700 12px ui-monospace,monospace;letter-spacing:.18em}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.06em;margin:12px 0}.hero p{max-width:650px;color:var(--muted);font-size:17px}.terminal{background:#050a12;color:#c8f7df;border:1px solid #294638;border-radius:18px;padding:20px;box-shadow:var(--shadow);font:13px/1.9 ui-monospace,monospace;min-height:220px}.terminal .green{color:#53e6a6}.terminal .dim{color:#79948a}.prompt{display:flex;gap:8px;margin-top:10px}.prompt input{min-width:0;flex:1;background:#0d1720;border:1px solid #294638;color:#fff;border-radius:8px;padding:9px;font:inherit;outline:none}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:42px 0 16px}.section-title h2{font-size:22px;margin:0}.section-title small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}.card h3{margin:4px 0 6px}.card p{color:var(--muted);margin:0}.tag{display:inline-block;color:var(--accent);font:700 11px ui-monospace,monospace;letter-spacing:.12em}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat strong{display:block;font-size:27px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:12px}
+    .games{display:grid;grid-template-columns:1fr 1fr;gap:14px}.game{min-height:290px}.board{display:grid;gap:7px;margin:15px auto;max-width:280px}.ttt{grid-template-columns:repeat(3,1fr)}.cell{aspect-ratio:1;border-radius:12px;background:var(--panel2);font-size:32px;font-weight:800;display:grid;place-items:center}.cell.x{color:var(--accent2)}.cell.o{color:var(--danger)}.connect{grid-template-columns:repeat(7,1fr);max-width:350px}.disc{aspect-ratio:1;border-radius:50%;background:var(--bg);border:1px solid var(--line);padding:0}.disc.red{background:#fb7185}.disc.yellow{background:#facc15}.game-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status{color:var(--muted);font-size:13px;min-height:22px}
+    footer{margin-top:55px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    @media(max-width:780px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.games{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding-inline:14px}.hero{margin-bottom:28px}}
+  </style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header><div class="brand">KJR<span>1103</span> / LAB</div><div><a class="btn" href="https://github.com/KJR1103" target="_blank" rel="noreferrer">GitHub ↗</a> <button id="theme" aria-label="Toggle theme">☼ Theme</button></div></header>
+  <main>
+    <section class="hero">
+      <div><div class="eyebrow">DIGITAL INNOVATION LAB · CONAKRY, GUINEA</div><h1>Ideas into<br><span style="color:var(--accent)">experiences.</span></h1><p>A playground for web engineering, AI experiments and useful digital products. Explore the projects, inspect the live public profile metrics, and play a couple of quick games.</p><a class="btn" href="https://github.com/KJR1103?tab=repositories" target="_blank" rel="noreferrer">Explore repositories ↗</a></div>
+      <div class="terminal" aria-label="Interactive simulated terminal"><div class="dim">● ● ● &nbsp; KJR1103@lab — simulated shell</div><div id="terminalOutput"><span class="green">Welcome to KJR1103 Digital Innovation Lab.</span><br>Type <b>help</b> to see available commands.</div><form class="prompt" id="terminalForm"><span>$</span><input id="command" autocomplete="off" aria-label="Terminal command" placeholder="help"><button>Run</button></form></div>
+    </section>
+
+    <div class="section-title"><h2>01 / GitHub pulse</h2><small>Public data · fetched from GitHub API</small></div>
+    <section class="stats">
+      <div class="card stat"><strong id="repos">—</strong><span>Public repositories</span></div>
+      <div class="card stat"><strong id="followers">—</strong><span>Followers</span></div>
+      <div class="card stat"><strong id="following">—</strong><span>Following</span></div>
+      <div class="card stat"><strong id="created">—</strong><span>Member since</span></div>
+    </section>
+    <p class="status" id="apiStatus" role="status">Loading public GitHub profile data…</p>
+
+    <div class="section-title"><h2>02 / Project directions</h2><small>Update links as repositories become public</small></div>
+    <section class="grid">
+      <article class="card"><span class="tag">COMMERCE / PRODUCT</span><h3>Soneiya</h3><p>A marketplace concept connecting merchants, products and customers across local markets.</p></article>
+      <article class="card"><span class="tag">MEDIA / CONTENT</span><h3>Keckson Media</h3><p>A digital media experience focused on content discovery and video integration.</p></article>
+      <article class="card"><span class="tag">DIGITAL SERVICES</span><h3>Guinée Tech Hub</h3><p>Web solutions, digital transformation and practical technology services.</p></article>
+    </section>
+
+    <div class="section-title"><h2>03 / Mini-game arena</h2><small>Playable locally in your browser</small></div>
+    <section class="games">
+      <article class="card game"><span class="tag">GAME 001</span><h3>Tic-Tac-Toe</h3><p>Two players · take turns on the grid.</p><div class="board ttt" id="tttBoard"></div><div class="game-actions"><span class="status" id="tttStatus">X starts.</span><button id="tttReset">Reset</button></div></article>
+      <article class="card game"><span class="tag">GAME 002</span><h3>Connect Four</h3><p>Two players · connect four discs horizontally, vertically or diagonally.</p><div class="board connect" id="connectBoard"></div><div class="game-actions"><span class="status" id="connectStatus">Red starts.</span><button id="connectReset">Reset</button></div></article>
+    </section>
+    <div class="section-title"><h2>04 / Keep exploring</h2></div>
+    <section class="grid">
+      <article class="card"><span class="tag">OPEN SOURCE</span><h3>Repositories</h3><p>Browse experiments, source code and project documentation.</p><p style="margin-top:14px"><a href="https://github.com/KJR1103?tab=repositories" target="_blank" rel="noreferrer">Open repositories ↗</a></p></article>
+      <article class="card"><span class="tag">COMMUNITY</span><h3>Contributions</h3><p>Follow the work, share feedback and collaborate on useful ideas.</p><p style="margin-top:14px"><a href="https://github.com/KJR1103" target="_blank" rel="noreferrer">Visit GitHub ↗</a></p></article>
+      <article class="card"><span class="tag">CONTACT</span><h3>Build together</h3><p>Have a thoughtful project or open-source idea?</p><p style="margin-top:14px"><a href="https://github.com/KJR1103" target="_blank" rel="noreferrer">Connect on GitHub ↗</a></p></article>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> KJR1103 · Digital Innovation Lab</span><span>Think clearly. Build boldly. Share generously.</span></footer>
+</div>
+<script>
+  const root=document.documentElement;
+  const saved=localStorage.getItem('kjr-theme');
+  if(saved) root.dataset.theme=saved;
+  document.getElementById('theme').addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('kjr-theme',next)});
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  const output=document.getElementById('terminalOutput');
+  const commands={
+    help:'Available commands: <b>help</b>, <b>about</b>, <b>projects</b>, <b>skills</b>, <b>contact</b>, <b>clear</b>.',
+    about:'KJR1103 — digital builder based in Conakry, Guinea. Focus: useful products, web engineering and AI automation.',
+    projects:'Current directions: Soneiya · Keckson Media · Guinée Tech Hub · AI & Automation Lab.',
+    skills:'Web: React, Next.js, JavaScript, TypeScript. Backend: Node.js, Express, PostgreSQL, Prisma. Workflow: Git, GitHub, Vercel.',
+    contact:'Find the public profile at <a href="https://github.com/KJR1103" target="_blank" rel="noreferrer">github.com/KJR1103</a>.'
+  };
+  document.getElementById('terminalForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('command');const cmd=input.value.trim().toLowerCase();if(!cmd)return;if(cmd==='clear'){output.innerHTML='Terminal cleared. Type <b>help</b> to continue.'}else{const result=commands[cmd]||'Command not found. Type <b>help</b>.';output.innerHTML+='<br><span class="green">$ '+escapeHtml(cmd)+'</span><br>'+result}input.value='';});
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+  async function loadProfile(){const status=document.getElementById('apiStatus');try{const r=await fetch('https://api.github.com/users/KJR1103');if(!r.ok)throw Error('GitHub API response '+r.status);const u=await r.json();document.getElementById('repos').textContent=u.public_repos;document.getElementById('followers').textContent=u.followers;document.getElementById('following').textContent=u.following;document.getElementById('created').textContent=new Date(u.created_at).getFullYear();status.textContent='Profile data successfully refreshed from the public GitHub API.'}catch(e){status.textContent='GitHub metrics could not load right now. The playground still works; check the username and API availability.'}}
+  loadProfile();
+
+  let cells=Array(9).fill(''),turn='X',finished=false;
+  const tttBoard=document.getElementById('tttBoard'),tttStatus=document.getElementById('tttStatus');
+  function tttRender(){tttBoard.innerHTML='';cells.forEach((v,i)=>{const b=document.createElement('button');b.className='cell '+(v==='X'?'x':v==='O'?'o':'');b.textContent=v;b.setAttribute('aria-label','Cell '+(i+1)+' '+(v||'empty'));b.disabled=!!v||finished;b.addEventListener('click',()=>tttMove(i));tttBoard.appendChild(b)})}
+  function tttMove(i){if(finished||cells[i])return;cells[i]=turn;const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const line=wins.find(w=>w.every(n=>cells[n]===turn));if(line){finished=true;tttStatus.textContent=turn+' wins!'}else if(cells.every(Boolean)){finished=true;tttStatus.textContent='Draw!'}else{turn=turn==='X'?'O':'X';tttStatus.textContent=turn+' to play.'}tttRender()}
+  document.getElementById('tttReset').addEventListener('click',()=>{cells=Array(9).fill('');turn='X';finished=false;tttStatus.textContent='X starts.';tttRender()});tttRender();
+
+  let board,disc='red',connectDone=false;
+  const cBoard=document.getElementById('connectBoard'),cStatus=document.getElementById('connectStatus');
+  function connectReset(){board=Array.from({length:6},()=>Array(7).fill(''));disc='red';connectDone=false;cStatus.textContent='Red starts.';connectRender()}
+  function connectRender(){cBoard.innerHTML='';for(let r=0;r<6;r++)for(let c=0;c<7;c++){const b=document.createElement('button');b.className='disc '+(board[r][c]||'');b.setAttribute('aria-label','Column '+(c+1));b.disabled=connectDone||board[0][c]!=='';b.addEventListener('click',()=>drop(c));cBoard.appendChild(b)}}
+  function drop(c){if(connectDone)return;let r=5;while(r>=0&&board[r][c]!=='')r--;if(r<0)return;board[r][c]=disc;if(hasFour(r,c)){connectDone=true;cStatus.textContent=(disc==='red'?'Red':'Yellow')+' wins!'}else if(board.every(row=>row.every(Boolean))){connectDone=true;cStatus.textContent='Draw!'}else{disc=disc==='red'?'yellow':'red';cStatus.textContent=(disc==='red'?'Red':'Yellow')+' to play.'}connectRender()}
+  function hasFour(r,c){for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let n=1;for(const sign of [-1,1]){let rr=r+dr*sign,cc=c+dc*sign;while(rr>=0&&rr<6&&cc>=0&&cc<7&&board[rr][cc]===disc){n++;rr+=dr*sign;cc+=dc*sign}}if(n>=4)return true}return false}
+  document.getElementById('connectReset').addEventListener('click',connectReset);connectReset();
+</script>
+</body>
+</html>

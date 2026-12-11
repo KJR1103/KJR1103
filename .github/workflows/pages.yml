@@ -2,7 +2,7 @@ name: Deploy Playground
 on:
   push:
     branches: [main]
-    paths: ["playground/**"]
+    paths: ["playground/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,8 +20,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Build site
+        run: |
+          mkdir -p _site/playground
+          cp -r playground/. _site/playground/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>KJR1103 Playground</title>
+          <meta http-equiv="refresh" content="0; url=playground/">
+          <link rel="canonical" href="playground/">
+          <a href="playground/">Open the playground</a>
+          HTML
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: playground
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
